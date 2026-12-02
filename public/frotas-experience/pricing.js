@@ -11,8 +11,7 @@
 
   function getStatus(lot, now) {
     if (now >= lot.closesAt) return 'closed';
-    // O primeiro lote também aceitava inscrições antecipadas.
-    return lot.id === 1 || now >= lot.opensAt ? 'open' : 'upcoming';
+    return now >= lot.opensAt ? 'open' : 'upcoming';
   }
 
   function update() {

@@ -25,7 +25,7 @@ export function Pricing() {
   }, []);
   const sale = now === null ? null : getSaleState(now);
   const remaining = sale?.target && now !== null ? countdown(sale.target, now) : null;
-  const featured = sale?.active?.id ?? (sale?.phase === "closed" ? null : 1);
+  const featured = sale?.active?.id ?? (sale?.phase === "closed" ? null : lots[0].id);
   return (
     <section
       className="pricing-section section"
@@ -40,19 +40,14 @@ export function Pricing() {
             <br />
             <em>evolução profissional.</em>
           </h2>
-          <p>
-            Uma formação completa. Três lotes. Planeje sua inscrição e aproveite a melhor condição
-            disponível.
-          </p>
+          <p>Planeje sua inscrição e aproveite a melhor condição disponível.</p>
         </div>
         <div className="countdown-panel">
           <div>
             <span className="small-label">
               <Clock3 size={16} /> CALENDÁRIO DE INSCRIÇÕES
             </span>
-            <h3 aria-live="polite">
-              {sale?.label ?? "Prepare-se para a abertura em 26 de outubro"}
-            </h3>
+            <h3 aria-live="polite">{sale?.label ?? "Consulte o calendário de inscrições"}</h3>
             <p>
               {sale?.phase === "closed"
                 ? "Fale com nossa equipe para conhecer as próximas turmas."

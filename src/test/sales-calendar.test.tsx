@@ -8,12 +8,11 @@ afterEach(() => {
   vi.useRealTimers();
 });
 describe("Calendário dos lotes no horário de Brasília", () => {
-  it("aguarda 26/10, sem abrir três horas antes por causa do UTC", () => {
-    expect(getSaleState(Date.parse("2026-10-26T02:59:59Z")).phase).toBe("upcoming");
-    expect(getSaleState(Date.parse("2026-10-26T03:00:00Z")).active?.id).toBe(1);
+  it("aguarda 23/11, sem abrir três horas antes por causa do UTC", () => {
+    expect(getSaleState(Date.parse("2026-11-23T02:59:59Z")).phase).toBe("upcoming");
+    expect(getSaleState(Date.parse("2026-11-23T03:00:00Z")).active?.id).toBe(2);
   });
   it.each([
-    ["2026-11-22T23:59:59-03:00", 1],
     ["2026-11-23T00:00:00-03:00", 2],
     ["2027-01-03T23:59:59-03:00", 2],
     ["2027-01-04T00:00:00-03:00", 3],
@@ -35,24 +34,25 @@ describe("Calendário dos lotes no horário de Brasília", () => {
   });
   it("bloqueia a compra antes da abertura", () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-10-21T12:00:00-03:00"));
+    vi.setSystemTime(new Date("2026-11-22T12:00:00-03:00"));
     render(<Pricing />);
     expect(screen.queryByRole("link", { name: /Inscrever-se no/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Disponível em 26/10" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Disponível em 23/11" })).toBeDisabled();
+    expect(screen.queryByRole("heading", { name: "Primeiro lote" })).not.toBeInTheDocument();
   });
   it("troca o checkout automaticamente quando a página permanece aberta na virada", () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-11-22T23:59:59-03:00"));
+    vi.setSystemTime(new Date("2027-01-03T23:59:59-03:00"));
     render(<Pricing />);
-    expect(screen.getByRole("link", { name: /Inscrever-se no primeiro lote/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Inscrever-se no segundo lote/ })).toHaveAttribute(
       "href",
       lots[0].checkout,
     );
     act(() => vi.advanceTimersByTime(1000));
     expect(
-      screen.queryByRole("link", { name: /Inscrever-se no primeiro lote/ }),
+      screen.queryByRole("link", { name: /Inscrever-se no segundo lote/ }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Inscrever-se no segundo lote/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Inscrever-se no terceiro lote/ })).toHaveAttribute(
       "href",
       lots[1].checkout,
     );
@@ -63,7 +63,7 @@ describe("Calendário dos lotes no horário de Brasília", () => {
     render(<Pricing />);
     expect(screen.getByRole("link", { name: /Inscrever-se no terceiro lote/ })).toHaveAttribute(
       "href",
-      lots[2].checkout,
+      lots[1].checkout,
     );
     expect(screen.getByText(/Total em 12x: R\$\s2.478,48/)).toBeInTheDocument();
   });

@@ -11,19 +11,8 @@ export const event = {
 } as const;
 
 // End dates are exclusive: each offer includes its final calendar day in Brasília.
-// Prices checked against the three Hotmart offers supplied by the organizer.
+// Prices checked against the Hotmart offers supplied by the organizer.
 export const lots = [
-  {
-    id: 1,
-    name: "Primeiro lote",
-    period: "26 out — 22 nov 2026",
-    openLabel: "26/10",
-    opensAt: "2026-10-26T00:00:00-03:00",
-    closesAt: "2026-11-23T00:00:00-03:00",
-    price: 1297,
-    installment: 134.14,
-    checkout: "https://pay.hotmart.com/N106256879J?off=hf3x1a7n",
-  },
   {
     id: 2,
     name: "Segundo lote",
@@ -67,7 +56,7 @@ export function getSaleState(now: number) {
       phase: "upcoming" as const,
       active: null,
       target: Date.parse(next.opensAt),
-      label: "A abertura do primeiro lote acontece em",
+      label: `A abertura do ${next.name.toLowerCase()} acontece em`,
     };
   return {
     phase: "closed" as const,
